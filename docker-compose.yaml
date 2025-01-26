@@ -11,7 +11,7 @@ services:
     volumes:
       - /data/config/radarr:/config
       - /synyak-media/video:/data/movies #optional
-      - /synyak-media/downloads:/data/downloads #optional
+      - synyak_downloads:/data/downloads #optional
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -25,7 +25,7 @@ services:
     volumes:
       - /data/config/sonarr:/config
       - /synyak-media/video:/data/tv #optional
-      - /synyak-media/downloads:/data/downloads #optional
+      - synyak_downloads:/data/downloads #optional
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -52,7 +52,7 @@ services:
       - RUN_OPTS= #optional
     volumes:
       - /data/config/jackett:/config
-      - /synyak-media/downloads:/data/downloads
+      - synyak_downloads:/data/downloads
     ports:
       - 9117:9117
     restart: unless-stopped
@@ -67,9 +67,20 @@ services:
       - TORRENTING_PORT=6881
     volumes:
       - /data/config/qbittorrent/appdata:/config
-      - /synyak-media/downloads:/data/downloads #optional
+      - synyak_downloads:/data/downloads #optional
     ports:
       - 8081:8081
       - 6881:6881
       - 6881:6881/udp
     restart: unless-stopped
+volumes:
+  synyak_downloads:
+    driver_opts:
+      type: cifs
+      o: vers=3,user=malynka,pass=mY9TmZjhnAvNXqgEMnnj,rw,uid=1000,gid=1000
+      device: //192.168.0.107/downloads
+  synyak_video:
+    driver_opts:
+      type: cifs
+      o: vers=3,user=malynka,pass=mY9TmZjhnAvNXqgEMnnj,rw,uid=1000,gid=1000
+      device: //192.168.0.107/video
