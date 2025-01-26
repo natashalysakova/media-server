@@ -50,7 +50,7 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /data/config/readarr:/config
-      - synyak_downloads:/books #optional
+      - synyak_books:/books #optional
       - synyak_downloads:/data/downloads #optional
     ports:
       - 8787:8787
