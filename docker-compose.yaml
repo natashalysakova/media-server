@@ -29,7 +29,6 @@ services:
     ports:
       - 8989:8989
     restart: unless-stopped
-  services:
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
