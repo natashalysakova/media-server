@@ -10,7 +10,7 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /data/config/radarr:/config
-      - /synyak-media/video:/data/movies #optional
+      - synyak_video:/data/movies #optional
       - synyak_downloads:/data/downloads #optional
     ports:
       - 7878:7878
@@ -24,7 +24,7 @@ services:
       - TZ=Etc/UTC
     volumes:
       - /data/config/sonarr:/config
-      - /synyak-media/video:/data/tv #optional
+      - synyak_video:/data/tv #optional
       - synyak_downloads:/data/downloads #optional
     ports:
       - 8989:8989
