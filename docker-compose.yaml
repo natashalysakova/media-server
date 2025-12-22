@@ -26,6 +26,7 @@ services:
       - /data/config/sonarr:/config
       - synyak_video:/data/tv #optional
       - synyak_downloads:/data/downloads #optional
+      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -53,6 +54,7 @@ services:
     volumes:
       - /data/config/qbittorrent/appdata:/config
       - synyak_downloads:/data/downloads #optional
+      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
     ports:
       - 8081:8081
       - 6881:6881
@@ -69,6 +71,9 @@ services:
       - synyak_video:/media
     restart: unless-stopped
 volumes:
+  malynka_downloads:
+    driver_opts:
+      type: local
   synyak_downloads:
     driver_opts:
       type: cifs
