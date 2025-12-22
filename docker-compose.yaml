@@ -73,7 +73,7 @@ services:
 volumes:
   malynka_downloads:
     driver_opts:
-      type: local
+      device: local
   synyak_downloads:
     driver_opts:
       type: cifs
