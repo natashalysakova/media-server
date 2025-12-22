@@ -58,6 +58,16 @@ services:
       - 6881:6881
       - 6881:6881/udp
     restart: unless-stopped
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin_server
+    ports:
+      - 8096:8096
+    volumes:
+      - ./jellyfin/config:/config
+      - ./jellyfin/cache:/cache
+      - synyak_video:/media
+    restart: unless-stopped
 volumes:
   synyak_downloads:
     driver_opts:
