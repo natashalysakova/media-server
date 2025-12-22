@@ -12,7 +12,7 @@ services:
       - /data/config/radarr:/config
       - synyak_video:/data/movies #optional
       - synyak_downloads:/data/downloads #optional
-      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
+      - /media/adminka/Xypishua/downloads:/data/downloads_usb #optional
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
       - /data/config/sonarr:/config
       - synyak_video:/data/tv #optional
       - synyak_downloads:/data/downloads #optional
-      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
+      - /media/adminka/Xypishua/downloads:/data/downloads_usb #optional
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -55,7 +55,7 @@ services:
     volumes:
       - /data/config/qbittorrent/appdata:/config
       - synyak_downloads:/data/downloads #optional
-      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
+      - /media/adminka/Xypishua/downloads:/data/downloads_usb #optional
     ports:
       - 8081:8081
       - 6881:6881
@@ -72,8 +72,6 @@ services:
       - synyak_video:/media
     restart: unless-stopped
 volumes:
-  malynka_downloads:
-    driver: local
   synyak_downloads:
     driver_opts:
       type: cifs
