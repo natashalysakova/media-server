@@ -12,6 +12,7 @@ services:
       - /data/config/radarr:/config
       - synyak_video:/data/movies #optional
       - synyak_downloads:/data/downloads #optional
+      - malynka_downloads:/media/adminka/Xypishua/downloads #optional
     ports:
       - 7878:7878
     restart: unless-stopped
