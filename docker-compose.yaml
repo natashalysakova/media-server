@@ -72,8 +72,7 @@ services:
     restart: unless-stopped
 volumes:
   malynka_downloads:
-    driver_opts:
-      device: local
+    driver: local
   synyak_downloads:
     driver_opts:
       type: cifs
